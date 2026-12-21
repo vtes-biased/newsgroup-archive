@@ -1,0 +1,56 @@
+{
+  "ThreadId": "vekn-83305",
+  "Group": "vekn.net/forum",
+  "Url": "https://www.vekn.net/forum/rules-questions/83305-samira-protected-district-on-a-referendum-called-by-a-prince",
+  "Title": "Samira + Protected District on a referendum called by a prince",
+  "Messages": [
+    {
+      "Author": "Krusti",
+      "Date": "Dec 13, 2026, 10:59\u202FAM",
+      "Body": "Name: Samira\n[V5:SoNY1]\nCardtype: Vampire\nClan: Banu Haqim\nGroup: 7\nCapacity: 5\nDiscipline: cel pre tha OBF\nCamarilla primogen: Samira cannot cast votes or ballots against referendums called by a prince.\nArtist: Francisco T\u00C3\u00A9bar\n\nName: Protected District\n[V5:PN4, NB:PN2]\nCardtype: Reaction\nRequires a primogen. Only usable during a bleed action against you or during the polling step of a political action.\nReduce the bleed amount by 3 or this vampire gains +3 votes against the referendum.\nArtist: Felipe Gaona\n\nCan I play Protected District with Samira on a referendum called by a prince?\n\nI may gain more knowledge out of the folly of this madman than I shall from the teaching of the most wise.\n\nVEKN Elder Judge",
+      "Id": "118142"
+    },
+    {
+      "Author": "DavidR",
+      "Date": "Dec 13, 2026, 2:43\u202FPM",
+      "Body": "the vote gained goes to the primogen, so i think no\n\nDavid Resende - Prince of Teresina",
+      "Id": "118143"
+    },
+    {
+      "Author": "mipopo3",
+      "Date": "Dec 13, 2026, 4:08\u202FPM",
+      "Body": "> Krusti wrote:\n> Name: Samira\n> [V5:SoNY1]\n> Cardtype: Vampire\n> Clan: Banu Haqim\n> Group: 7\n> Capacity: 5\n> Discipline: cel pre tha OBF\n> Camarilla primogen: Samira cannot cast votes or ballots against referendums called by a prince.\n> Artist: Francisco T\u00C3\u00A9bar\n>\n> Name: Protected District\n> [V5:PN4, NB:PN2]\n> Cardtype: Reaction\n> Requires a primogen. Only usable during a bleed action against you or during the polling step of a political action.\n> Reduce the bleed amount by 3 or this vampire gains +3 votes against the referendum.\n> Artist: Felipe Gaona\n>\n> Can I play Protected District with Samira on a referendum called by a prince?\n>\nPer: Gaining the provided votes immediately forces the minion to vote against the referendum, if they are not already doing so.  LSJ 20031119\n\nThus, she can't play it in the referendum called by a prince.",
+      "Id": "118144"
+    },
+    {
+      "Author": "Krusti",
+      "Date": "Dec 20, 2026, 7:08\u202FPM",
+      "Body": "I believe it's possible to play Protected District with Samira on a referendum called by a prince, but she won't be able to use the votes.\n\nThis is because there is a distinction in rulebook between \"gaining votes\" and \"casting votes\" (actually voting).\n\nRulebook says (page 28):\n\nGaining Votes\n\nMethuselahs have no inherent votes or ballots. Votes and ballots must be gained, and there are a variety of ways to do so. Once gained, a vote or a ballot need not be cast right away, if at all. Each vote or ballot cast is cast either \u201Cfor\u201D or \u201Cagainst\u201D the referendum, and a Methuselah may cast some of their votes and ballots in favour and some against, as they choose, with the restriction that all of the votes and ballots from any given vampire or other source must be cast in agreement as a group. Once cast, a vote or a ballot cannot be changed. Methuselahs can gain votes and ballots in the following ways (...)\n\nIt is certain that there is a ruling, regarding Protected District, that forces the vampire who gained the votes to cast them right away. But that doesn't imply the vampire can't gain the votes in the first place, per wording.\n\nWe also have to consider that Samira's text says that she can't cast votes against a referendum called by a prince, but not that she can't gain votes against a prince.\n\nThus, I believe Samira can gain votes from Protected District on a referendum called by a prince and then, she is forced to cast the votes against the referendum immediately. Since she can not do so, she just gained the votes, but can't cast them, and abstains.\n\nAm I right or did I get something wrong?\n\nI may gain more knowledge out of the folly of this madman than I shall from the teaching of the most wise.\n\nVEKN Elder Judge",
+      "Id": "118177"
+    },
+    {
+      "Author": "mipopo3",
+      "Date": "Dec 20, 2026, 8:48\u202FPM",
+      "Body": "TLDR,\nVampire can't do what it can't do.\n\nIn this case, as the referendum is made by a prince, she can't play PD, as it will force her to cast votes, and that is something she can't do; thus, no.\n\nProviding votes immediately forces the minion to vote against the referendum",
+      "Id": "118178"
+    },
+    {
+      "Author": "Krusti",
+      "Date": "Dec 20, 2026, 8:53\u202FPM",
+      "Body": "I have thought another interesting reasoning, regarding another ruling. Since forced votes (for being specifically in favor or against the referendum) can be changed later and then are not counted, that may indicate further that kind of votes can be gained, but forcing to cast them is an effect that comes after, albeit immediately after, gaining them.\n\nIf a minion who has gained the votes provided against the referendum, is subsequently forced to vote in favor, the provided votes are not counted when votes are tallied until that minion is again forced to vote against the referendum. [LSJ 20031115]\n\nThis may be important to overcome the rule that \"you can't do what you can't do\", because we may think that gaining votes and being forced to cast them are the same thing and implies that we are playing a card that we can't use.\n\nIn my opinion gaining votes and casting them are different things, and nothing forbids Samira to gain votes, only to cast them against. She can do the first, but not the second.\n\nI may gain more knowledge out of the folly of this madman than I shall from the teaching of the most wise.\n\nVEKN Elder Judge",
+      "Id": "118179"
+    },
+    {
+      "Author": "mipopo3",
+      "Date": "Dec 20, 2026, 9:06\u202FPM",
+      "Body": "The issue comes with PD: \"vampire gains +3 votes against the referendum\"\nIf it was worded like Dread Gaze\n\nWarning: Spoiler!\n\nOnly usable during a referendum.\nPresence This reacting vampire gains 2 votes.\nSuperior Presence This reacting vampire gains 4 votes.\n\nThen yes, you can play Dread Gaze, but not PD.",
+      "Id": "118180"
+    },
+    {
+      "Author": "Ankha",
+      "Date": "Dec 21, 2026, 7:32\u202FAM",
+      "Body": "> mipopo3 wrote:\n>\n> > Krusti wrote:\n> > Can I play Protected District with Samira on a referendum called by a prince?\n> >\n> Per: Gaining the provided votes immediately forces the minion to vote against the referendum, if they are not already doing so.  LSJ 20031119\n>\n> Thus, she can't play it in the referendum called by a prince.\n>\nCorrect.\n\n> Krusti wrote:\n> I have thought another interesting reasoning, regarding another ruling. Since forced votes (for being specifically in favor or against the referendum) can be changed later and then are not counted, that may indicate further that kind of votes can be gained, but forcing to cast them is an effect that comes after, albeit immediately after, gaining them.\n>\n> If a minion who has gained the votes provided against the referendum, is subsequently forced to vote in favor, the provided votes are not counted when votes are tallied until that minion is again forced to vote against the referendum. [LSJ 20031115]\n>\n> This may be important to overcome the rule that \"you can't do what you can't do\", because we may think that gaining votes and being forced to cast them are the same thing and implies that we are playing a card that we can't use.\n>\n> In my opinion gaining votes and casting them are different things, and nothing forbids Samira to gain votes, only to cast them against. She can do the first, but not the second.\n>\nNo.\n\nPrince of Paris, France\n\nRatings Coordinator, Rules Director",
+      "Id": "118181"
+    }
+  ]
+}
