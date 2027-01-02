@@ -38,12 +38,8 @@ def main() -> int:
     parser.add_argument("mbox", type=pathlib.Path)
     parser.add_argument("--thread", help="X-Google-Thread id of a single thread")
     parser.add_argument("--id", help="thread id used in Google URLs, if one is known")
-    parser.add_argument(
-        "--match", help="import every thread whose subject matches this regex"
-    )
-    parser.add_argument(
-        "--author", help="...and in which someone matching this regex posted"
-    )
+    parser.add_argument("--match", help="import every thread whose subject matches this regex")
+    parser.add_argument("--author", help="...and in which someone matching this regex posted")
     parser.add_argument("--group", required=True)
     parser.add_argument("--out", type=pathlib.Path, default=None)
     args = parser.parse_args()
@@ -92,9 +88,7 @@ def main() -> int:
     written = messages = 0
     for thread_id, posts in sorted(threads.items()):
         posts.sort(key=lambda m: m["when"])
-        title = re.sub(
-            r"^(Re|Fwd):\s*", "", posts[0]["Subject"], flags=re.IGNORECASE
-        ).strip()
+        title = re.sub(r"^(Re|Fwd):\s*", "", posts[0]["Subject"], flags=re.IGNORECASE).strip()
         if subject and not subject.search(posts[0]["Subject"]):
             continue
         if poster and not any(poster.search(p["Author"]) for p in posts):

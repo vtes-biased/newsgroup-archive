@@ -49,15 +49,9 @@ import import_forum
 
 SITE = "https://www.vekn.net"
 #: One search page turns a member's name into their Kunena user id.
-SEARCH = (
-    SITE + "/forum/search?searchuser={user}&searchdate=all"
-    "&childforums=1&limit=10&start=0"
-)
+SEARCH = SITE + "/forum/search?searchuser={user}&searchdate=all&childforums=1&limit=10&start=0"
 #: Every public post by one user id, across every time window (`sel=-1`).
-POSTS = (
-    SITE + "/forum/topics/posts/mode-latest/userid-{uid}"
-    "?sel=-1&limit={size}&start={start}"
-)
+POSTS = SITE + "/forum/topics/posts/mode-latest/userid-{uid}?sel=-1&limit={size}&start={start}"
 #: A hundred is as many as either view will give, and both honour it.
 PAGE = 100
 #: A topic that runs longer than this is not a topic, it is a mistake.
@@ -186,9 +180,7 @@ def topics(posts: list[dict]) -> dict[str, dict]:
     """The posts gathered into the topics that hold them, newest topic first."""
     gathered: dict[str, dict] = {}
     for post in posts:
-        topic = gathered.setdefault(
-            post["topic"], {"path": post["path"], "posts": set()}
-        )
+        topic = gathered.setdefault(post["topic"], {"path": post["path"], "posts": set()})
         topic["posts"].add(post["post"])
     return gathered
 
@@ -261,9 +253,7 @@ def sync(args: argparse.Namespace) -> int:
             todo.append((number, topic, "new"))
         elif args.refresh and (fresh is None or last_post(known[number][1]) >= fresh):
             todo.append((number, topic, "refresh"))
-        elif not topic["posts"] <= {
-            message.get("Id") for message in known[number][1]["Messages"]
-        }:
+        elif not topic["posts"] <= {message.get("Id") for message in known[number][1]["Messages"]}:
             todo.append((number, topic, "more posts"))
     for number, topic in expected.items():
         if number not in known and number not in wanted:
@@ -327,18 +317,12 @@ def report(expected: dict, known: dict) -> int:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--user", default="ankha", help="the member to follow")
-    parser.add_argument(
-        "--out", type=pathlib.Path, default=pathlib.Path(__file__).parent
-    )
-    parser.add_argument(
-        "--delay", type=float, default=1.0, help="seconds between requests"
-    )
+    parser.add_argument("--out", type=pathlib.Path, default=pathlib.Path(__file__).parent)
+    parser.add_argument("--delay", type=float, default=1.0, help="seconds between requests")
     parser.add_argument(
         "--list", action="store_true", help="say what would be fetched, fetch nothing"
     )
-    parser.add_argument(
-        "--refresh", action="store_true", help="fetch known topics again too"
-    )
+    parser.add_argument("--refresh", action="store_true", help="fetch known topics again too")
     parser.add_argument(
         "--recent",
         type=int,

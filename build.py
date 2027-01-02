@@ -153,9 +153,7 @@ def page(title: str, body: str, *, depth: int | None, description: str = "") -> 
     """
     root = "/" if depth is None else ("../" * depth or "./")
     meta = (
-        f'<meta name="description" content="{html.escape(description)}">\n'
-        if description
-        else ""
+        f'<meta name="description" content="{html.escape(description)}">\n' if description else ""
     )
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -232,11 +230,7 @@ class Thread:
             '<p class="meta">'
             f"{count} message{'s' if count > 1 else ''} from {people} "
             f"participant{'s' if people > 1 else ''} &middot; {span}"
-            + (
-                f" &middot; <code>{html.escape(self.group)}</code>"
-                if self.group != GROUP
-                else ""
-            )
+            + (f" &middot; <code>{html.escape(self.group)}</code>" if self.group != GROUP else "")
             + f'<br><a class="source" href="{html.escape(self.source_url)}">'
             + source_name(self.source_url)
             + "</a></p>",
@@ -319,9 +313,7 @@ def write_search_index(out: pathlib.Path, postings: dict[str, list[int]]) -> Non
         for doc in docs:
             gaps.append(str(doc - previous))
             previous = doc
-        shards.setdefault(shard_name(term), []).append(
-            f"{term} {len(docs)} {','.join(gaps)}"
-        )
+        shards.setdefault(shard_name(term), []).append(f"{term} {len(docs)} {','.join(gaps)}")
     for name, lines in shards.items():
         write(out / "find" / f"{name}.txt", "\n".join(lines) + "\n")
     print(
@@ -558,9 +550,7 @@ Google Groups used, or <code>vekn-&lt;topic&gt;</code> for a forum topic and
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", default="_site", type=pathlib.Path)
-    parser.add_argument(
-        "--base-url", default="", help="absolute site URL, for the sitemap"
-    )
+    parser.add_argument("--base-url", default="", help="absolute site URL, for the sitemap")
     parser.add_argument("--limit", type=int, help="build only N threads (for testing)")
     args = parser.parse_args()
 

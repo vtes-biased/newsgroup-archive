@@ -4,5 +4,7 @@
 # and none of that is recoverable after the fact. Reading those strings back
 # into aware datetimes would mean inventing an offset and writing it down as
 # if it were recorded, so the dates stay naive on purpose.
+line-length = 100
+
 [lint]
 ignore = ["DTZ007"]

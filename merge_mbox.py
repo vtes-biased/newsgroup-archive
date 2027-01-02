@@ -94,22 +94,20 @@ def posted(raw: bytes) -> datetime.datetime | None:
         # the parser reports as a date carrying no timezone at all. Reading that as
         # local time moves the post by however far this machine is from Greenwich.
         if stamp.tzinfo is None:
-            stamp = stamp.replace(tzinfo=datetime.timezone.utc)
-        return stamp.astimezone(datetime.timezone.utc)
+            stamp = stamp.replace(tzinfo=datetime.UTC)
+        return stamp.astimezone(datetime.UTC)
     except (TypeError, ValueError):
         pass
     arrival = header(raw, "X-Google-ArrivalTime")
     if arrival:
         try:
             stamp = datetime.datetime.strptime(arrival[:19], "%Y-%m-%d %H:%M:%S")
-            return stamp.replace(tzinfo=datetime.timezone.utc)
+            return stamp.replace(tzinfo=datetime.UTC)
         except ValueError:
             pass
     plain = RE_PLAIN_DATE.match(date)
     if plain:
-        return datetime.datetime(
-            *map(int, plain.groups()), tzinfo=datetime.timezone.utc
-        )
+        return datetime.datetime(*map(int, plain.groups()), tzinfo=datetime.UTC)
     return None
 
 
@@ -223,8 +221,7 @@ def instants(text: str) -> list[datetime.datetime]:
     except ValueError:
         return []
     stamps = [
-        naive.replace(tzinfo=DISPLAY_TZ, fold=fold).astimezone(datetime.timezone.utc)
-        for fold in (0, 1)
+        naive.replace(tzinfo=DISPLAY_TZ, fold=fold).astimezone(datetime.UTC) for fold in (0, 1)
     ]
     return stamps[:1] if stamps[0] == stamps[1] else stamps
 
@@ -236,11 +233,7 @@ def signature(text: str) -> str:
     mbox keeps it in full, so two copies of one post read very differently until
     what it quoted is taken out of both.
     """
-    kept = [
-        line
-        for line in text.splitlines()
-        if not line.lstrip().startswith((">", ":", "|"))
-    ]
+    kept = [line for line in text.splitlines() if not line.lstrip().startswith((">", ":", "|"))]
     return " ".join(re.sub(r"[^a-z0-9]+", " ", "\n".join(kept).lower()).split())
 
 
@@ -303,18 +296,12 @@ def align(messages: list[dict], rows: list[dict]) -> dict[int, int]:
             pool[datetime.datetime.fromisoformat(row["when"])].append(position)
     matched, taken = {}, set()
     for index_, message in enumerate(messages):
-        candidates = [
-            p for when in instants(message["Date"]) for p in pool.get(when, [])
-        ]
+        candidates = [p for when in instants(message["Date"]) for p in pool.get(when, [])]
         candidates = [p for p in candidates if p not in taken]
         if not candidates:
             continue
         best = next(
-            (
-                p
-                for p in candidates
-                if same_author(message["Author"], rows[p]["author"])
-            ),
+            (p for p in candidates if same_author(message["Author"], rows[p]["author"])),
             candidates[0],
         )
         matched[index_] = best
@@ -427,9 +414,7 @@ def main() -> int:
 
     threads = archive.threads(root)
     known = set(threads) & set(by_thread)
-    print(
-        f"{len(known)} of them already in the archive, {len(by_thread) - len(known)} not"
-    )
+    print(f"{len(known)} of them already in the archive, {len(by_thread) - len(known)} not")
 
     offsets = derive_timezone({k: threads[k] for k in known}, by_thread)
     total = sum(offsets.values())
@@ -511,9 +496,7 @@ def apply_(args, root, threads, by_thread, known, poster):
         rows = [r for r in rows if r["when"]]
         if not rows:
             continue
-        title = re.sub(
-            r"^(Re|Fwd):\s*", "", rows[0]["subject"], flags=re.IGNORECASE
-        ).strip()
+        title = re.sub(r"^(Re|Fwd):\s*", "", rows[0]["subject"], flags=re.IGNORECASE).strip()
         thread = {
             "ThreadId": ident,
             "Group": args.group,
@@ -525,9 +508,7 @@ def apply_(args, root, threads, by_thread, known, poster):
                 {
                     "Author": row["author"],
                     "Date": archive.displayed(
-                        datetime.datetime.fromisoformat(row["when"]).astimezone(
-                            DISPLAY_TZ
-                        )
+                        datetime.datetime.fromisoformat(row["when"]).astimezone(DISPLAY_TZ)
                     ),
                     "Body": bodies.get((ident, position), ""),
                 }

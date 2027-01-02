@@ -197,9 +197,7 @@ def posted(raw: str) -> datetime.datetime:
     if not match:
         raise ValueError(f"unreadable forum date: {raw!r}")
     day, month, year, hour, minute = match.groups()
-    return datetime.datetime.strptime(
-        f"{day} {month} {year} {hour}:{minute}", "%d %b %Y %H:%M"
-    )
+    return datetime.datetime.strptime(f"{day} {month} {year} {hour}:{minute}", "%d %b %Y %H:%M")
 
 
 def fetch(url: str, timeout: int = 120) -> str:
@@ -241,12 +239,8 @@ def build_thread(pages: list[str], url: str) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", help="topic URL to fetch, or a saved HTML file")
-    parser.add_argument(
-        "--url", help="the URL to record, if the page was read from a file"
-    )
-    parser.add_argument(
-        "--out", type=pathlib.Path, default=pathlib.Path(__file__).parent
-    )
+    parser.add_argument("--url", help="the URL to record, if the page was read from a file")
+    parser.add_argument("--out", type=pathlib.Path, default=pathlib.Path(__file__).parent)
     args = parser.parse_args()
 
     if args.source.startswith(("http://", "https://")):

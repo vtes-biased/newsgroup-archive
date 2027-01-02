@@ -50,9 +50,7 @@ RE_TAG = re.compile(r"<[^>]+>")
 RE_EMOTICON = re.compile(r'<img[^>]*class="emoticon"[^>]*>', re.IGNORECASE)
 RE_SRC = re.compile(r'src="[^"]*/([^"/]+)"')
 RE_ALT = re.compile(r'alt="([^"]*)"')
-RE_LINK = re.compile(
-    r'<a\b[^>]*href="([^"]*)"[^>]*>(.*?)</a>', re.IGNORECASE | re.DOTALL
-)
+RE_LINK = re.compile(r'<a\b[^>]*href="([^"]*)"[^>]*>(.*?)</a>', re.IGNORECASE | re.DOTALL)
 #: What a typed smiley turns back into. BoardGameGeek renders one as an image
 #: and drops the characters, so they are put back -- every one of these was
 #: read off the plain-text copy of a post that contains it, not guessed.
@@ -206,12 +204,8 @@ def build_thread(topic: str, delay: float) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("topics", nargs="+", help="BoardGameGeek thread numbers")
-    parser.add_argument(
-        "--out", type=pathlib.Path, default=pathlib.Path(__file__).parent
-    )
-    parser.add_argument(
-        "--delay", type=float, default=1.0, help="seconds between reads"
-    )
+    parser.add_argument("--out", type=pathlib.Path, default=pathlib.Path(__file__).parent)
+    parser.add_argument("--delay", type=float, default=1.0, help="seconds between reads")
     args = parser.parse_args()
 
     for index, topic in enumerate(args.topics):

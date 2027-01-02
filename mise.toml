@@ -1,0 +1,33 @@
+[tools]
+python = "3.13"
+ruff = "0.17"
+
+[tasks.lint]
+description = "Lint and check formatting of scripts (ruff)"
+run = [
+  "ruff check",
+  "ruff format --check",
+]
+
+[tasks.fmt]
+description = "Auto-fix lint issues and format scripts (ruff)"
+run = [
+  "ruff check --fix",
+  "ruff format",
+]
+
+[tasks.build]
+description = "Build the static archive into _site/"
+run = "python3 build.py"
+
+[tasks.serve]
+description = "Serve the built _site/ locally"
+run = "python3 -m http.server -d _site"
+
+[tasks.sync]
+description = "Fetch new VEKN forum topics from rules directors"
+run = "python3 sync_forum.py"
+
+[tasks.clean]
+description = "Remove generated _site/ and caches"
+run = "rm -rf _site .ruff_cache"
